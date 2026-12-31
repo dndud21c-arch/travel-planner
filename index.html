@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>서울 여행 플래너 · 2027.01.18 - 01.19</title>
 
+  <!-- 홈 화면 추가(앱 아이콘) 설정: GitHub 저장소에 icon.png 파일을 함께 올리면 자동으로 적용됩니다 -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="서울 여행" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#FAF9F6" />
+
   <!-- Pretendard & Noto Sans KR 폰트 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -110,86 +119,100 @@
     }
   </style>
 </head>
-<body class="h-screen flex flex-col overflow-hidden bg-[#FAF9F6] text-slate-800 antialiased">
+<body class="h-[100dvh] flex flex-col overflow-hidden bg-[#FAF9F6] text-slate-800 antialiased">
 
-  <!-- 상단 헤더 -->
-  <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3 z-30 shrink-0 shadow-xs">
-    <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+  <!-- 상단 헤더 (모바일에서는 초슬림 1줄로 고정하여 스크롤 영역 극대화) -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 px-3 lg:px-6 py-2 lg:py-3 flex items-center justify-between gap-2 z-30 shrink-0 shadow-xs">
+    <div class="flex items-center gap-2 lg:gap-3 min-w-0">
+      <div class="w-8 h-8 lg:w-9 lg:h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
+        <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
         </svg>
       </div>
-      <div>
-        <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">
-          서울 여행 플래너 <span class="text-slate-400 font-normal mx-1">·</span> <span class="text-slate-600 font-medium text-sm sm:text-base">2027.01.18 - 01.19</span>
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base lg:text-lg font-bold tracking-tight text-slate-900 leading-tight truncate">
+          서울 여행 <span class="hidden sm:inline">플래너</span> <span class="hidden md:inline text-slate-400 font-normal mx-1">·</span> <span class="hidden md:inline text-slate-600 font-medium text-sm lg:text-base">2027.01.18 - 01.19</span>
         </h1>
-        <p class="text-xs text-slate-500 hidden sm:block">1박 2일 서울 동선 지도 및 일정·예약 관리</p>
+        <p class="text-xs text-slate-500 hidden lg:block">1박 2일 서울 동선 지도 및 일정·예약 관리</p>
       </div>
     </div>
 
-    <!-- 일차 필터 버튼 (데스크톱/태블릿 중앙) -->
-    <div class="flex items-center bg-slate-100 p-1 rounded-xl gap-1 order-3 sm:order-2 w-full sm:w-auto justify-center">
-      <button onclick="setDayFilter('all')" id="filter-all" class="filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+    <!-- 모바일 전용 뷰 전환 토글 (헤더 1줄 내부에 통합) -->
+    <div class="lg:hidden flex items-center bg-slate-100 p-0.5 rounded-xl gap-0.5 shrink-0">
+      <button onclick="setMobileView('list')" id="mobile-tab-list" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white shadow-2xs">
+        일정
+      </button>
+      <button onclick="setMobileView('map')" id="mobile-tab-map" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600">
+        지도
+      </button>
+    </div>
+
+    <!-- 일차 필터 버튼 (데스크톱 전용 헤더 중앙 배치) -->
+    <div class="hidden lg:flex items-center bg-slate-100 p-1 rounded-xl gap-1">
+      <button onclick="setDayFilter('all')" data-day-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">
         전체
       </button>
-      <button onclick="setDayFilter(1)" id="filter-1" class="filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5">
+      <button onclick="setDayFilter(1)" data-day-filter="1" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-1.5">
         <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
-        1일차 <span class="hidden md:inline text-xs opacity-80">1/18 월</span>
+        1일차 <span class="text-xs opacity-80">1/18 월</span>
       </button>
-      <button onclick="setDayFilter(2)" id="filter-2" class="filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5">
+      <button onclick="setDayFilter(2)" data-day-filter="2" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-1.5">
         <span class="w-2 h-2 rounded-full bg-[#E11D48]"></span>
-        2일차 <span class="hidden md:inline text-xs opacity-80">1/19 화</span>
+        2일차 <span class="text-xs opacity-80">1/19 화</span>
       </button>
     </div>
 
     <!-- 우측 액션 버튼 -->
-    <div class="flex items-center gap-2 order-2 sm:order-3">
-      <button onclick="copyItineraryText()" class="px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 shadow-2xs" title="일정 및 예약현황 텍스트 복사">
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button onclick="copyItineraryText()" class="p-2 sm:px-3 sm:py-1.5 lg:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 shadow-2xs" title="일정 및 예약현황 텍스트 복사">
         <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
         </svg>
-        <span class="hidden sm:inline">일정 텍스트 복사</span>
-        <span class="sm:hidden">복사</span>
+        <span class="hidden sm:inline">일정 복사</span>
       </button>
-      <button onclick="openResetModal()" class="px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 shadow-2xs" title="초기 데이터로 복원">
+      <button onclick="openResetModal()" class="p-2 sm:px-3 sm:py-1.5 lg:py-2 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 shadow-2xs" title="초기 데이터로 복원">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
-        <span>초기화</span>
+        <span class="hidden sm:inline">초기화</span>
       </button>
     </div>
   </header>
 
-  <!-- 모바일 전용 뷰 전환 탭 (일정 보기 / 지도 보기) -->
-  <div class="lg:hidden bg-white border-b border-slate-200 px-4 py-2 flex gap-2 shrink-0 z-20">
-    <button onclick="setMobileView('list')" id="mobile-tab-list" class="flex-1 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-white">
-      일정 · 예약 보기
-    </button>
-    <button onclick="setMobileView('map')" id="mobile-tab-map" class="flex-1 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-600">
-      지도 보기
-    </button>
-  </div>
-
   <!-- 메인 컨텐츠 영역 (좌측 사이드 패널 + 우측 지도) -->
   <main class="flex-1 flex overflow-hidden relative">
 
-    <!-- 좌측 사이드 패널 -->
-    <aside id="side-panel" class="w-full lg:w-[440px] xl:w-[470px] bg-[#FAF9F6] border-r border-slate-200/80 flex flex-col h-full shrink-0 z-10">
+    <!-- 좌측 사이드 패널 (모바일에서는 상단 컨트롤·리스트·하단 상태바가 함께 자연스럽게 스크롤됨) -->
+    <aside id="side-panel" class="w-full lg:w-[440px] xl:w-[470px] bg-[#FAF9F6] border-r border-slate-200/80 flex flex-col flex-1 lg:flex-none lg:h-full overflow-y-auto lg:overflow-hidden shrink-0 z-10">
       
-      <!-- 패널 상단 탭 (일정 타임라인 / 예약 관리) -->
-      <div class="px-4 pt-4 pb-3 bg-white border-b border-slate-200/70 shrink-0">
-        <div class="flex items-center justify-between gap-2 mb-3">
+      <!-- 패널 상단 컨트롤 (모바일: 스크롤 시 함께 올라감 / 데스크톱: 상단 고정) -->
+      <div class="px-3.5 sm:px-4 pt-3 pb-2.5 bg-white border-b border-slate-200/70 shrink-0 space-y-2.5">
+        <!-- 모바일 전용 일차 필터 (스크롤 시 함께 이동하여 답답함 해소) -->
+        <div class="lg:hidden flex items-center bg-slate-100 p-1 rounded-xl gap-1">
+          <button onclick="setDayFilter('all')" data-day-filter="all" class="filter-btn flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            전체
+          </button>
+          <button onclick="setDayFilter(1)" data-day-filter="1" class="filter-btn flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+            1일차 <span class="opacity-75">1/18</span>
+          </button>
+          <button onclick="setDayFilter(2)" data-day-filter="2" class="filter-btn flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-[#E11D48]"></span>
+            2일차 <span class="opacity-75">1/19</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
           <div class="flex bg-slate-100 p-1 rounded-xl flex-1">
-            <button onclick="setPanelTab('timeline')" id="tab-timeline" class="flex-1 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-xs">
+            <button onclick="setPanelTab('timeline')" id="tab-timeline" class="flex-1 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-xs">
               일정 타임라인
             </button>
-            <button onclick="setPanelTab('reservations')" id="tab-reservations" class="flex-1 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5">
+            <button onclick="setPanelTab('reservations')" id="tab-reservations" class="flex-1 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5">
               예약 관리
               <span id="reservation-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-slate-200 text-slate-700 font-bold">0/0</span>
             </button>
           </div>
-          <button onclick="handlePrimaryAdd()" id="primary-add-btn" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-1 shrink-0">
+          <button onclick="handlePrimaryAdd()" id="primary-add-btn" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-1 shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
@@ -222,8 +245,8 @@
         </div>
       </div>
 
-      <!-- 스크롤 가능한 리스트 영역 -->
-      <div id="panel-content" class="flex-1 overflow-y-auto p-4 space-y-5">
+      <!-- 리스트 영역 (모바일: 패널 전체 스크롤 / 데스크톱: 내부 스크롤) -->
+      <div id="panel-content" class="p-3.5 sm:p-4 space-y-4 sm:space-y-5 lg:flex-1 lg:overflow-y-auto">
         <!-- JS로 렌더링 -->
       </div>
 
@@ -246,25 +269,45 @@
     <section id="map-section" class="hidden lg:block flex-1 h-full relative bg-slate-100">
       <div id="map" class="w-full h-full z-0"></div>
 
+      <!-- 모바일 지도 전용 좌상단 일차 필터 -->
+      <div class="lg:hidden absolute top-3 left-3 z-[400] bg-white/95 backdrop-blur p-1 rounded-xl shadow-md border border-slate-200/80 flex items-center gap-0.5">
+        <button onclick="setDayFilter('all')" data-day-filter="all" class="filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all">
+          전체
+        </button>
+        <button onclick="setDayFilter(1)" data-day-filter="1" class="filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>1일
+        </button>
+        <button onclick="setDayFilter(2)" data-day-filter="2" class="filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#E11D48]"></span>2일
+        </button>
+      </div>
+
       <!-- 지도 우상단: 범례 & 전체 동선 맞추기 -->
-      <div class="absolute top-4 right-4 z-[400] flex flex-col items-end gap-2 pointer-events-none">
-        <div class="bg-white/95 backdrop-blur px-3.5 py-2 rounded-xl shadow-md border border-slate-200/80 flex items-center gap-3 text-xs font-medium pointer-events-auto">
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-full bg-[#2563EB] inline-block border border-white shadow-xs"></span>
-            <span class="text-slate-700">1일차 (1/18 월)</span>
+      <div class="absolute top-3 right-3 lg:top-4 lg:right-4 z-[400] flex flex-col items-end gap-1.5 pointer-events-none">
+        <div class="bg-white/95 backdrop-blur px-2.5 py-1.5 lg:px-3.5 lg:py-2 rounded-xl shadow-md border border-slate-200/80 flex items-center gap-2 lg:gap-3 text-[11px] lg:text-xs font-medium pointer-events-auto">
+          <div class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-full bg-[#2563EB] inline-block border border-white shadow-xs"></span>
+            <span class="text-slate-700">1일차<span class="hidden sm:inline"> (1/18)</span></span>
           </div>
           <div class="w-px h-3 bg-slate-200"></div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-full bg-[#E11D48] inline-block border border-white shadow-xs"></span>
-            <span class="text-slate-700">2일차 (1/19 화)</span>
+          <div class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-full bg-[#E11D48] inline-block border border-white shadow-xs"></span>
+            <span class="text-slate-700">2일차<span class="hidden sm:inline"> (1/19)</span></span>
           </div>
         </div>
-        <button onclick="fitMapToVisible()" class="bg-white/95 hover:bg-slate-50 backdrop-blur px-3 py-1.5 rounded-xl shadow-md border border-slate-200/80 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition-all pointer-events-auto">
+        <button onclick="fitMapToVisible()" class="bg-white/95 hover:bg-slate-50 backdrop-blur px-2.5 py-1.5 lg:px-3 rounded-xl shadow-md border border-slate-200/80 text-[11px] lg:text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition-all pointer-events-auto">
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
           </svg>
-          전체 동선 맞추기
+          전체 동선
         </button>
+      </div>
+
+      <!-- 지도 일정 상세 알림판 (정가운데 배치 · 범례/버튼에 가리지 않도록 최상위 레이어 적용) -->
+      <div id="map-info-overlay" onclick="closeMapInfoCard()" class="hidden absolute inset-0 z-[800] bg-slate-900/25 backdrop-blur-[1px] flex items-center justify-center p-4">
+        <div id="map-info-card" onclick="event.stopPropagation()" class="bg-white rounded-2xl shadow-2xl border border-slate-200/90 w-full max-w-[330px] max-h-[82%] overflow-y-auto">
+          <!-- JS로 렌더링 -->
+        </div>
       </div>
 
       <!-- 지도에서 위치 지정 모드 배너 -->
@@ -1003,16 +1046,20 @@
             html: markerHtml,
             className: '',
             iconSize: [30, 30],
-            iconAnchor: [15, 15],
-            popupAnchor: [0, -16]
+            iconAnchor: [15, 15]
           });
 
           const marker = L.marker([item.lat, item.lng], { icon, zIndexOffset: isSelected ? 1000 : index * 10 });
-          marker.bindPopup(createPopupHTML(item, index + 1));
 
+          // 마커 클릭 시 지도 정가운데에 가리지 않는 상세 알림판 표시
           marker.on('click', () => {
             state.selectedItemId = item.id;
-            highlightSelectedCard();
+            renderPanelContent();
+            renderMap();
+            if (map && !isNaN(item.lat) && !isNaN(item.lng)) {
+              map.panTo([item.lat, item.lng], { animate: true, duration: 0.4 });
+            }
+            openMapInfoCard(item.id);
           });
 
           marker.addTo(mapLayers.group);
@@ -1041,8 +1088,27 @@
       }
     }
 
-    function createPopupHTML(item, orderNum) {
+    function openMapInfoCard(id) {
+      const item = state.itinerary.find(i => i.id === id);
+      const overlay = document.getElementById('map-info-overlay');
+      const card = document.getElementById('map-info-card');
+      if (!item || !overlay || !card) return;
+
+      const dayItems = state.itinerary.filter(i => i.day === item.day);
+      const orderNum = dayItems.findIndex(i => i.id === item.id) + 1;
+
+      card.innerHTML = createInfoCardHTML(item, orderNum);
+      overlay.classList.remove('hidden');
+    }
+
+    function closeMapInfoCard() {
+      const overlay = document.getElementById('map-info-overlay');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    function createInfoCardHTML(item, orderNum) {
       const dayColor = item.day === 1 ? '#2563EB' : '#E11D48';
+      const dayLabel = item.day === 1 ? '1일차 · 1/18(월)' : '2일차 · 1/19(화)';
       const timeStr = item.endTime ? `${item.startTime} ~ ${item.endTime}` : `${item.startTime} ~`;
       const links = getMapLinks(item.mapQuery || item.name);
 
@@ -1051,27 +1117,58 @@
         ? `<div class="mt-2 p-2 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 leading-snug">⚠️ ${escapeHtml(item.caution)}</div>`
         : '';
 
+      const subPlacesHtml = (Array.isArray(item.subPlaces) && item.subPlaces.length > 0)
+        ? `
+          <div class="mt-2.5 pt-2 border-t border-slate-100 space-y-1.5">
+            ${item.subPlaces.map(sp => {
+              const spLinks = getMapLinks(sp.query || sp.name);
+              return `
+                <div class="flex items-center justify-between gap-2 text-[11px] bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/60">
+                  <span class="font-semibold text-slate-700 truncate">📍 ${escapeHtml(sp.name)}</span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <a href="${spLinks.naver}" target="_blank" rel="noopener noreferrer" data-naver-query="${escapeHtml(sp.query || sp.name)}" onclick="return openNaverMap(event, this.dataset.naverQuery)" class="px-2 py-0.5 rounded-md bg-[#03C75A]/10 hover:bg-[#03C75A]/20 text-[#029E48] font-bold">네이버</a>
+                    <a href="${spLinks.google}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-[#1A73E8]/10 hover:bg-[#1A73E8]/20 text-[#1A73E8] font-bold">구글</a>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `
+        : '';
+
       return `
         <div class="p-4">
-          <div class="flex items-center justify-between gap-2 mb-1.5 pr-4">
-            <div class="flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-full text-white text-[11px] font-bold flex items-center justify-center" style="background:${dayColor}">${orderNum}</span>
-              <span class="text-xs font-bold text-slate-700">${escapeHtml(timeStr)}</span>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-6 h-6 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-xs" style="background:${dayColor}">${orderNum}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 truncate">${dayLabel}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 shrink-0">${escapeHtml(item.category)}</span>
             </div>
-            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">${escapeHtml(item.category)}</span>
+            <button onclick="closeMapInfoCard()" class="p-1.5 -mr-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0" title="닫기">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
           </div>
-          <h3 class="text-base font-bold text-slate-900 leading-snug mb-1">${escapeHtml(item.name)}</h3>
-          ${item.address ? `<p class="text-xs text-slate-500 mb-1.5">${escapeHtml(item.address)}</p>` : ''}
-          ${item.hours ? `<p class="text-[11px] text-slate-500 mb-2">🕒 ${escapeHtml(item.hours)}</p>` : ''}
-          <div class="mb-2">${statusBadge}</div>
-          ${item.memo ? `<p class="text-xs text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-100 leading-relaxed">${escapeHtml(item.memo)}</p>` : ''}
+
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-bold text-slate-600">🕒 ${escapeHtml(timeStr)}</span>
+            ${statusBadge}
+          </div>
+
+          <h3 class="text-base font-bold text-slate-900 leading-snug mb-1.5">${escapeHtml(item.name)}</h3>
+          ${item.address ? `<p class="text-xs text-slate-500 mb-1 leading-snug">📍 ${escapeHtml(item.address)}</p>` : ''}
+          ${item.hours ? `<p class="text-[11px] text-slate-500 mb-2">운영: ${escapeHtml(item.hours)}</p>` : ''}
+          ${item.memo ? `<p class="text-xs text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100 leading-relaxed">${escapeHtml(item.memo)}</p>` : ''}
           ${cautionHtml}
-          <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1.5">
+          ${subPlacesHtml}
+
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <a href="${links.naver}" target="_blank" rel="noopener noreferrer" data-naver-query="${escapeHtml(item.mapQuery || item.name)}" onclick="return openNaverMap(event, this.dataset.naverQuery)" class="px-2.5 py-1 rounded-lg bg-[#03C75A]/10 hover:bg-[#03C75A]/20 text-[#029E48] border border-[#03C75A]/30 text-[11px] font-bold transition-colors">네이버 지도</a>
-              <a href="${links.google}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-[#1A73E8]/10 hover:bg-[#1A73E8]/20 text-[#1A73E8] border border-[#1A73E8]/30 text-[11px] font-bold transition-colors">구글 지도</a>
+              <a href="${links.naver}" target="_blank" rel="noopener noreferrer" data-naver-query="${escapeHtml(item.mapQuery || item.name)}" onclick="return openNaverMap(event, this.dataset.naverQuery)" class="px-2.5 py-1.5 rounded-lg bg-[#03C75A]/10 hover:bg-[#03C75A]/20 text-[#029E48] border border-[#03C75A]/30 text-xs font-bold transition-colors">네이버 지도</a>
+              <a href="${links.google}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#1A73E8]/10 hover:bg-[#1A73E8]/20 text-[#1A73E8] border border-[#1A73E8]/30 text-xs font-bold transition-colors">구글 지도</a>
             </div>
-            <button onclick="event.stopPropagation(); openEditItemModal('${item.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold transition-colors">수정</button>
+            <button onclick="openEditItemModal('${item.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">수정</button>
           </div>
         </div>
       `;
@@ -1091,10 +1188,9 @@
     }
 
     function updateFilterButtons() {
-      ['all', 1, 2].forEach(val => {
-        const btn = document.getElementById(`filter-${val}`);
-        if (!btn) return;
-        if (state.dayFilter === val) {
+      document.querySelectorAll('[data-day-filter]').forEach(btn => {
+        const isActive = String(state.dayFilter) === btn.dataset.dayFilter;
+        if (isActive) {
           btn.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
           btn.classList.remove('text-slate-500', 'hover:text-slate-800');
         } else {
@@ -1339,6 +1435,7 @@
     ========================================================================== */
     function setDayFilter(val) {
       state.dayFilter = val;
+      closeMapInfoCard();
       renderAll(true);
     }
 
@@ -1348,7 +1445,7 @@
       renderPanelContent();
     }
 
-    function setMobileView(view) {
+    function setMobileView(view, skipFit = false) {
       state.mobileView = view;
       const sidePanel = document.getElementById('side-panel');
       const mapSection = document.getElementById('map-section');
@@ -1356,48 +1453,49 @@
       const tabMap = document.getElementById('mobile-tab-map');
 
       if (view === 'list') {
+        closeMapInfoCard();
         sidePanel.classList.remove('hidden');
         mapSection.classList.add('hidden');
-        tabList.className = 'flex-1 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-white';
-        tabMap.className = 'flex-1 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-600';
+        tabList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white shadow-2xs';
+        tabMap.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600';
       } else {
+        if (!skipFit) closeMapInfoCard();
         sidePanel.classList.add('hidden');
         mapSection.classList.remove('hidden');
-        tabMap.className = 'flex-1 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-white';
-        tabList.className = 'flex-1 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-600';
+        tabMap.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white shadow-2xs';
+        tabList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600';
         setTimeout(() => {
           map.invalidateSize();
-          fitMapToVisible();
+          if (!skipFit) fitMapToVisible();
         }, 80);
       }
     }
 
-    function selectTimelineItem(id) {
+    function selectTimelineItem(id, openCard = window.innerWidth >= 1024) {
       state.selectedItemId = id;
       highlightSelectedCard();
-      const marker = mapLayers.markers[id];
       const item = state.itinerary.find(i => i.id === id);
-      if (marker && item && map) {
-        map.flyTo([item.lat, item.lng], 15, { duration: 0.7 });
-        marker.openPopup();
+      if (item && map && !isNaN(item.lat) && !isNaN(item.lng)) {
+        map.flyTo([item.lat, item.lng], 15, { duration: 0.6 });
+      }
+      if (openCard) {
+        openMapInfoCard(id);
       }
     }
 
     function focusItemOnMap(id) {
       state.selectedItemId = id;
       if (window.innerWidth < 1024) {
-        setMobileView('map');
-        setTimeout(() => selectTimelineItem(id), 150);
+        setMobileView('map', true);
+        setTimeout(() => selectTimelineItem(id, true), 150);
       } else {
-        selectTimelineItem(id);
+        selectTimelineItem(id, true);
       }
     }
 
     function highlightSelectedCard() {
       renderPanelContent();
       renderMap();
-      const marker = mapLayers.markers[state.selectedItemId];
-      if (marker) marker.openPopup();
     }
 
     function moveItem(id, direction) {
@@ -1626,6 +1724,7 @@
     function openEditItemModal(id) {
       const item = state.itinerary.find(i => i.id === id);
       if (!item) return;
+      closeMapInfoCard();
       resetGeocodeUI();
       document.getElementById('item-modal-title').textContent = '일정 수정';
       document.getElementById('form-id').value = item.id;
@@ -1682,7 +1781,7 @@
       closeItemModal();
       saveState();
       renderAll(false);
-      selectTimelineItem(newItem.id);
+      selectTimelineItem(newItem.id, false);
     }
 
     function confirmDeleteItem(id) {
@@ -1693,7 +1792,10 @@
         `"${item.name}" 일정을 삭제하시겠습니까?`,
         () => {
           state.itinerary = state.itinerary.filter(i => i.id !== id);
-          if (state.selectedItemId === id) state.selectedItemId = null;
+          if (state.selectedItemId === id) {
+            state.selectedItemId = null;
+            closeMapInfoCard();
+          }
           saveState();
           renderAll(false);
         }
@@ -1701,12 +1803,13 @@
     }
 
     function startMapPickMode() {
+      closeMapInfoCard();
       state.isPickingLocation = true;
       document.getElementById('item-modal').classList.add('hidden');
       document.getElementById('map-picker-banner').classList.remove('hidden');
       document.getElementById('map').classList.add('map-picking-mode');
       if (window.innerWidth < 1024) {
-        setMobileView('map');
+        setMobileView('map', true);
       }
     }
 
@@ -1901,6 +2004,8 @@
       handlePrimaryAdd,
       sortDayByTime,
       fitMapToVisible,
+      openMapInfoCard,
+      closeMapInfoCard,
       cancelMapPickMode,
       closeItemModal,
       saveItemForm,
@@ -1921,6 +2026,10 @@
       searchPlaceCoords,
       selectGeocodeResult,
       openNaverMap
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMapInfoCard();
     });
 
     function bootstrapApp() {
